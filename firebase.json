@@ -1,0 +1,46 @@
+{
+  "hosting": [
+    {
+      "site": "mhc-main-project",
+      "public": "public",
+      "headers": [
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [{"key": "Content-Type", "value": "application/json"}]
+        },
+        {
+          "source": "/.well-known/apple-app-site-association",
+          "headers": [{"key": "Content-Type", "value": "application/json"}]
+        }
+      ]
+    },
+    {
+      "site": "dev-mhc-main-project",
+      "public": "public_dev",
+      "headers": [
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [{"key": "Content-Type", "value": "application/json"}]
+        },
+        {
+          "source": "/.well-known/apple-app-site-association",
+          "headers": [{"key": "Content-Type", "value": "application/json"}]
+        }
+      ]
+    },
+    {
+      "site": "stg-mhc-main-project",
+      "public": "public_stg",
+      "headers": [
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [{"key": "Content-Type", "value": "application/json"}]
+        },
+        {
+          "source": "/.well-known/apple-app-site-association",
+          "headers": [{"key": "Content-Type", "value": "application/json"}]
+        }
+      ]
+    }
+  ]
+}

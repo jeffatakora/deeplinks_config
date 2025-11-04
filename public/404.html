@@ -1,0 +1,69 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Redirect to MyHealthCop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Join MyHealthCop">
+  <meta property="og:description" content="Download MyHealthCop to join challenges, programs, and more!">
+  <meta property="og:image" content="https://mhc-main-project.web.app/images/app_icon.jpg">
+  <script>
+    function redirectToStore() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const path = window.location.pathname;
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const host = window.location.host;
+      let packageName = 'mhc.customer.app';
+      if (host.includes('dev-')) packageName = 'mhc.customer.app.dev';
+      if (host.includes('stg-')) packageName = 'mhc.customer.app.staging';
+      const redirectUrl = isIOS
+        ? `https://apps.apple.com/gh/app/myhealthcop/id1663524902`
+        : `https://play.google.com/store/apps/details?id=${packageName}`;
+      window.location.href = redirectUrl;
+    }
+    window.onload = redirectToStore;
+  </script>
+</head>
+<body>
+  <p>Redirecting to app store...</p>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Redirect to MyHealthCop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    function attemptDeepLink() {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const host = window.location.host;
+      const fullUrl = window.location.href;
+      
+      let packageName = 'mhc.customer.app';
+      if (host.includes('dev-')) packageName = 'mhc.customer.app.dev';
+      if (host.includes('stg-')) packageName = 'mhc.customer.app.staging';
+      
+      if (isAndroid) {
+        // Try to open the app first via intent
+        const intentUrl = `intent://${host}${window.location.pathname}${window.location.search}#Intent;scheme=https;package=${packageName};end`;
+        window.location.href = intentUrl;
+        
+        // Fallback to Play Store after 2 seconds
+        setTimeout(() => {
+          window.location.href = `https://play.google.com/store/apps/details?id=${packageName}`;
+        }, 2000);
+      } else if (isIOS) {
+        // For iOS, let the universal link handle it
+        setTimeout(() => {
+          window.location.href = 'https://apps.apple.com/gh/app/myhealthcop/id1663524902';
+        }, 1000);
+      }
+    }
+    window.onload = attemptDeepLink;
+  </script>
+</head>
+<body>
+  <p>Opening MyHealthCop...</p>
+</body>
+</html>

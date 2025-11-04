@@ -1,0 +1,117 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Redirect to MyHealthCop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Join MyHealthCop">
+  <meta property="og:description" content="Download MyHealthCop to join challenges, programs, and more!">
+  <meta property="og:image" content="https://mhc-main-project.web.app/images/app_icon.jpg">
+  <script>
+    function redirectToStore() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const path = window.location.pathname;
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const host = window.location.host;
+      let packageName = 'mhc.customer.app';
+      if (host.includes('dev-')) packageName = 'mhc.customer.app.dev';
+      if (host.includes('stg-')) packageName = 'mhc.customer.app.staging';
+      const redirectUrl = isIOS
+        ? `https://apps.apple.com/gh/app/myhealthcop/id1663524902`
+        : `https://play.google.com/store/apps/details?id=${packageName}`;
+      window.location.href = redirectUrl;
+    }
+    window.onload = redirectToStore;
+  </script>
+</head>
+<body>
+  <p>Redirecting to app store...</p>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirect to MyHealthCop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="Join MyHealthCop">
+    <meta property="og:description" content="Download MyHealthCop to join challenges, programs, and more">
+    <meta property="og:image" content="https://mhc-main-project.web.app/images/app_icon.jpg">
+    <script>
+        function redirectToStore() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const path = window.location.pathname;
+            const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const host = window.location.host;
+            
+            // Determine which app to target based on environment
+            let packageName = 'mhc.customer.app';
+            let appStoreId = '1663524902';
+            let customScheme = 'mhc://';
+            let fallbackMessage = '';
+            
+            // Check environment and set appropriate package
+            if (host.includes('dev-')) {
+                packageName = 'mhc.customer.app.dev';
+                fallbackMessage = 'Please install the MyHealthCop dev app from Firebase App Distribution';
+            } else if (host.includes('stg-')) {
+                packageName = 'mhc.customer.app.staging';
+                fallbackMessage = 'Please install the MyHealthCop staging app from Firebase App Distribution';
+            }
+            // Default to production for any other domain
+            
+            // Construct deep link URLs
+            const deepLinkPath = path.substring(1) + window.location.search;
+            const androidIntentUrl = `intent://${deepLinkPath}#Intent;scheme=https;package=${packageName};S.browser_fallback_url=https://appdistribution.firebase.google.com/testerapps?device_token=2b604352ae5a8f393fb577c1;end`;
+            const iosUniversalLink = `https://${host}${path}${window.location.search}`;
+            const customSchemeUrl = `${customScheme}${deepLinkPath}`;
+            
+            // Try to open the app first
+            if (isiOS) {
+                // For iOS, try custom scheme first
+                window.location.href = customSchemeUrl;
+                
+                // Fallback after delay if app doesn't open
+                setTimeout(function() {
+                    if (packageName !== 'mhc.customer.app') {
+                        // For dev/staging builds
+                        alert(fallbackMessage);
+                    } else {
+                        // For production, redirect to App Store
+                        window.location.href = `https://apps.apple.com/app/myhealthcop/id${appStoreId}`;
+                    }
+                }, 2500);
+            } else {
+                // Android: Use intent URL which handles both app opening and store fallback
+                window.location.href = androidIntentUrl;
+            }
+        }
+        
+        // Try app link first, then fallback to store redirect
+        function attemptAppOpen() {
+            const startTime = Date.now();
+            const isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isiOS) {
+                // iOS will handle universal links automatically if app is installed
+                // If we reach this point, the app likely isn't installed
+                setTimeout(() => {
+                    const timeElapsed = Date.now() - startTime;
+                    // If less than 2 seconds passed, app probably didn't open
+                    if (timeElapsed < 2000) {
+                        redirectToStore();
+                    }
+                }, 100);
+            } else {
+                // For Android, go straight to intent URL
+                redirectToStore();
+            }
+        }
+
+        window.onload = attemptAppOpen;
+    </script>
+</head>
+<body>
+    <p>Redirecting to app store...</p>
+</body>
+</html>

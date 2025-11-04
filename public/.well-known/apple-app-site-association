@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+        {
+           "appID": "NMXKH432BV.mhc.customer.app",
+            "paths": ["/challenge", "/program", "/download", "/referral", "*"]
+        }
+    ]
+  }
+}

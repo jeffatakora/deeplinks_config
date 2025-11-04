@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "mhc.customer.app",
+            "sha256_cert_fingerprints": [
+              "99:0D:82:FA:AA:9A:CC:D2:EA:CA:D1:B3:3F:29:61:4E:3F:11:A1:F5:F7:DA:B4:C5:9B:58:8F:0E:4E:C7:31:7B"
+            ]
+        }
+    }
+]
